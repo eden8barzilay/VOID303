@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="VOID303 — 48-Hour Techno Marathon. Funkhaus Berlin, 24–26 July 2026.">
+    <title>VOID303 — ACID INJECTED SYSTEM</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="no-scroll">
+
+<!-- ── Grain overlay (global) ── -->
+<div class="noise-overlay" aria-hidden="true"></div>
+
+<!-- ── Custom cursor ── -->
+<div id="cursor" class="cursor" aria-hidden="true">
+    <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="16" y1="0"  x2="16" y2="11" stroke="currentColor" stroke-width="1"/>
+        <line x1="16" y1="21" x2="16" y2="32" stroke="currentColor" stroke-width="1"/>
+        <line x1="0"  y1="16" x2="11" y2="16" stroke="currentColor" stroke-width="1"/>
+        <line x1="21" y1="16" x2="32" y2="16" stroke="currentColor" stroke-width="1"/>
+        <circle cx="16" cy="16" r="2.5" stroke="currentColor" stroke-width="1" fill="none"/>
+    </svg>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     SECTION 01 — INTRO / LOADING
+══════════════════════════════════════════════════════════════════ -->
+<section id="intro" class="intro" role="dialog" aria-modal="true" aria-label="Loading VOID303">
+    <div class="intro__logo">
+        <img src="assets/LOGO_cropped.png" alt="VOID303" draggable="false">
+    </div>
+    <div class="intro__bar" aria-hidden="true">
+        <div class="intro__bar-fill" id="intro-fill"></div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     MAIN SITE
+══════════════════════════════════════════════════════════════════ -->
+<div id="site" class="site" aria-hidden="true">
+
+    <!-- ── NAVIGATION ── -->
+    <nav class="nav" id="nav" aria-label="Main navigation">
+        <div class="nav__inner">
+            <a href="#hero" class="nav__brand" aria-label="VOID303 home">VOID303</a>
+
+            <ul class="nav__links" role="list">
+                <li><a href="#about"   class="nav__link"><span data-text="ABOUT">ABOUT</span></a></li>
+                <li><a href="#artists" class="nav__link"><span data-text="ARTISTS">ARTISTS</span></a></li>
+                <li><a href="#merch"   class="nav__link"><span data-text="MERCH">MERCH</span></a></li>
+                <li><a href="#tickets" class="nav__link"><span data-text="TICKETS">TICKETS</span></a></li>
+            </ul>
+
+            <a href="#tickets" class="nav__cta" data-hover>GET PASS</a>
+
+            <button class="nav__burger" aria-label="Toggle menu" aria-expanded="false">
+                <span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ══════════════════════════════════════════════════════════════
+         SECTION 02 — HERO
+    ══════════════════════════════════════════════════════════════════ -->
+    <section id="hero" class="hero">
+
+        <!-- Particle canvas: soft atmospheric dust drift, cursor-reactive -->
+        <canvas id="hero-bg-canvas" aria-hidden="true"></canvas>
+
+        <!-- Permanent base grain always visible in hero -->
+        <div class="hero__grain-base" aria-hidden="true"></div>
+
+        <!-- Cursor-reactive grain spotlight -->
+        <div class="hero__grain" aria-hidden="true"></div>
+
+        <!-- Portrait: displayed as-is PNG, background stripped by JS -->
+        <img class="hero__model" src="assets/images/model image1.png" alt="" draggable="false" aria-hidden="true">
+
+        <!-- Top-left: date + location (acid green, 3 lines) -->
+        <div class="hero__tl">
+            <p class="hero__tl-meta">24–26<br>JULY 2026<br>GERMANY, BERLIN</p>
+        </div>
+
+        <!-- Mid-left: crosshair -->
+        <div class="hero__ml" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <line x1="12" y1="0"  x2="12" y2="8"  stroke="currentColor" stroke-width="1.2"/>
+                <line x1="12" y1="16" x2="12" y2="24" stroke="currentColor" stroke-width="1.2"/>
+                <line x1="0"  y1="12" x2="8"  y2="12" stroke="currentColor" stroke-width="1.2"/>
+                <line x1="16" y1="12" x2="24" y2="12" stroke="currentColor" stroke-width="1.2"/>
+                <circle cx="12" cy="12" r="3.5" stroke="currentColor" stroke-width="1.2" fill="none"/>
+            </svg>
+        </div>
+
+        <!-- Center: VOID303 logo + tagline + globe -->
+        <div class="hero__main">
+            <img src="assets/LOGO_cropped.png" class="hero__logo" alt="VOID303" draggable="false">
+            <p class="hero__tagline">A C I D &nbsp;&nbsp; I N J E C T E D &nbsp;&nbsp; S Y S T E M</p>
+            <div class="hero__globe">
+                <a href="#tickets" class="hero__pass-btn" data-hover>GET PASS</a>
+            </div>
+        </div>
+
+        <!-- Bottom-left: address + event format (white) -->
+        <div class="hero__bl">
+            <span class="hero__reg hero__reg--dim" aria-hidden="true">+</span>
+            <address class="hero__address">
+                FUNKHAUS BERLIN (SHEDHALLE)<br>
+                NALEPASTRASSE 18<br>
+                12459 BERLIN<br>
+                GERMANY
+            </address>
+            <span class="hero__reg hero__reg--dim" aria-hidden="true">+</span>
+            <p class="hero__event">
+                48-HOUR TECHNO MARATHON<br>
+                FRI 22:00 → SUN 22:00
+            </p>
+        </div>
+
+        <!-- Right edge: vertical slogan (acid green) -->
+        <p class="hero__vertical" aria-hidden="true">+ THE SOUND OF 303 REVEALS WHAT THE VOID HIDES.</p>
+
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════════
+         SECTION 03 — ABOUT
+    ══════════════════════════════════════════════════════════════════ -->
+    <section id="about" class="about section">
+        <div class="container">
+
+            <div class="about__grid">
+
+                <div class="about__headline-col">
+                    <h2 class="about__h2 parallax-text" data-speed="0.12">
+                        <span class="about__word noise-hover">THE</span>
+                        <span class="about__word noise-hover">VOID</span>
+                        <span class="about__word noise-hover">AWAITS.</span>
+                    </h2>
+                </div>
+
+                <div class="about__body-col">
+                    <blockquote class="about__quote reveal">
+                        "The sound of the 303 reveals what the Void hides."
+                    </blockquote>
+                    <p class="about__body reveal">
+                        VOID303 is a 48-hour immersive techno marathon held inside the Shedhalle at Funkhaus Berlin — one of the last authentic industrial spaces in the city.
+                    </p>
+                    <p class="about__body reveal">
+                        Rooted in the raw acid frequencies of the Roland TB-303, VOID303 is more than a festival. It is a threshold. A passage through sound, darkness and time.
+                    </p>
+                    <p class="about__body reveal">
+                        From Friday 22:00 to Sunday 22:00, the Void opens.
+                    </p>
+
+                    <div class="about__stats reveal">
+                        <div class="stat">
+                            <span class="stat__num" data-count="48">48</span>
+                            <span class="stat__label">HOURS</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat__num" data-count="03">03</span>
+                            <span class="stat__label">STAGES</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat__num" data-count="24">24</span>
+                            <span class="stat__label">ARTISTS</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat__num" data-count="01">01</span>
+                            <span class="stat__label">VOID</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 303 image -->
+            <div class="about__moon reveal">
+                <img src="assets/images/303.png" alt="" draggable="false">
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════════
+         SECTION 04 — ARTISTS / LINE-UP
+    ══════════════════════════════════════════════════════════════════ -->
+    <section id="artists" class="artists section">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="section-label">TOP ARTISTS</span>
+                <span class="section-sub">24–26 JULY 2026 / FUNKHAUS BERLIN</span>
+            </div>
+        </div>
+
+        <div class="lineup" id="lineup" role="list" aria-label="Artist lineup">
+
+            <div class="lineup__col" role="listitem" tabindex="0">
+                <div class="lineup__label-wrap" aria-hidden="true">
+                    <span class="lineup__label-num">01</span>
+                    <span class="lineup__label-name">VROMB</span>
+                </div>
+                <div class="lineup__content">
+                    <span class="lineup__content-num">01</span>
+                    <h3 class="lineup__content-name">VROMB</h3>
+                    <dl class="lineup__content-meta">
+                        <div class="lineup__meta-row"><dt>DAY</dt><dd>FRIDAY</dd></div>
+                        <div class="lineup__meta-row"><dt>TIME</dt><dd>22:00</dd></div>
+                        <div class="lineup__meta-row"><dt>STAGE</dt><dd>MAIN STAGE</dd></div>
+                    </dl>
+                    <p class="lineup__content-desc">Halftone frequencies. Void-dwelling since 1999.</p>
+                </div>
+            </div>
+
+            <div class="lineup__col" role="listitem" tabindex="0">
+                <div class="lineup__label-wrap" aria-hidden="true">
+                    <span class="lineup__label-num">02</span>
+                    <span class="lineup__label-name">NULLSET</span>
+                </div>
+                <div class="lineup__content">
+                    <span class="lineup__content-num">02</span>
+                    <h3 class="lineup__content-name">NULLSET</h3>
+                    <dl class="lineup__content-meta">
+                        <div class="lineup__meta-row"><dt>DAY</dt><dd>FRIDAY</dd></div>
+                        <div class="lineup__meta-row"><dt>TIME</dt><dd>00:00</dd></div>
+                        <div class="lineup__meta-row"><dt>STAGE</dt><dd>VOID STAGE</dd></div>
+                    </dl>
+                    <p class="lineup__content-desc">Industrial pulse. Acid architecture in motion.</p>
+                </div>
+            </div>
+
+            <div class="lineup__col" role="listitem" tabindex="0">
+                <div class="lineup__label-wrap" aria-hidden="true">
+                    <span class="lineup__label-num">03</span>
+                    <span class="lineup__label-name">HEKTOR VOSS</span>
+                </div>
+                <div class="lineup__content">
+                    <span class="lineup__content-num">03</span>
+                    <h3 class="lineup__content-name">HEKTOR VOSS</h3>
+                    <dl class="lineup__content-meta">
+                        <div class="lineup__meta-row"><dt>DAY</dt><dd>SATURDAY</dd></div>
+                        <div class="lineup__meta-row"><dt>TIME</dt><dd>02:00</dd></div>
+                        <div class="lineup__meta-row"><dt>STAGE</dt><dd>SHEDHALLE</dd></div>
+                    </dl>
+                    <p class="lineup__content-desc">Machine-driven rituals. Relentless subfrequency work.</p>
+                </div>
+            </div>
+
+            <div class="lineup__col" role="listitem" tabindex="0">
+                <div class="lineup__label-wrap" aria-hidden="true">
+                    <span class="lineup__label-num">04</span>
+                    <span class="lineup__label-name">STARKSTROM</span>
+                </div>
+                <div class="lineup__content">
+                    <span class="lineup__content-num">04</span>
+                    <h3 class="lineup__content-name">STARKSTROM</h3>
+                    <dl class="lineup__content-meta">
+                        <div class="lineup__meta-row"><dt>DAY</dt><dd>SATURDAY</dd></div>
+                        <div class="lineup__meta-row"><dt>TIME</dt><dd>04:30</dd></div>
+                        <div class="lineup__meta-row"><dt>STAGE</dt><dd>MAIN STAGE</dd></div>
+                    </dl>
+                    <p class="lineup__content-desc">High-voltage techno. No compromise. No daylight.</p>
+                </div>
+            </div>
+
+            <div class="lineup__col" role="listitem" tabindex="0">
+                <div class="lineup__label-wrap" aria-hidden="true">
+                    <span class="lineup__label-num">05</span>
+                    <span class="lineup__label-name">PHASE PHANTOM</span>
+                </div>
+                <div class="lineup__content">
+                    <span class="lineup__content-num">05</span>
+                    <h3 class="lineup__content-name">PHASE PHANTOM</h3>
+                    <dl class="lineup__content-meta">
+                        <div class="lineup__meta-row"><dt>DAY</dt><dd>SUNDAY</dd></div>
+                        <div class="lineup__meta-row"><dt>TIME</dt><dd>04:00</dd></div>
+                        <div class="lineup__meta-row"><dt>STAGE</dt><dd>VOID STAGE</dd></div>
+                    </dl>
+                    <p class="lineup__content-desc">Spectral acid. The closing transmission from deep inside the Void.</p>
+                </div>
+            </div>
+
+        </div><!-- /.lineup -->
+
+        <!-- ── Full schedule grid ── -->
+        <div class="schedule">
+            <div class="container">
+
+                <div class="schedule__head">
+                    <span class="schedule__head-label">FULL SCHEDULE</span>
+                    <span class="schedule__head-sub">3 STAGES — 48 HOURS</span>
+                </div>
+
+                <div class="schedule__grid">
+
+                    <!-- FRI 24 JULY -->
+                    <div class="schedule__day">
+                        <header class="schedule__day-head">
+                            <span class="schedule__day-abbr">FRI</span>
+                            <div class="schedule__day-info">
+                                <span class="schedule__day-date">24 JULY</span>
+                                <span class="schedule__day-span">22:00 → 06:00</span>
+                            </div>
+                        </header>
+                        <ol class="schedule__list" role="list">
+                            <li class="schedule__item" data-tier="2">
+                                <span class="schedule__time">22:00</span>
+                                <span class="schedule__artist tier-2">VROMB</span>
+                                <span class="schedule__stage">MAIN</span>
+                            </li>
+                            <li class="schedule__item" data-tier="3">
+                                <span class="schedule__time">23:00</span>
+                                <span class="schedule__artist">CORTEX 9</span>
+                                <span class="schedule__stage">VOID</span>
+                            </li>
+                            <li class="schedule__item" data-tier="3">
+                                <span class="schedule__time">23:30</span>
+                                <span class="schedule__artist">ZERO AXIOM</span>
+                                <span class="schedule__stage">SHED</span>
+                            </li>
+                            <li class="schedule__item" data-tier="1">
+                                <span class="schedule__time">00:00</span>
+                                <span class="schedule__artist tier-1">NULLSET</span>
+                                <span class="schedule__stage">MAIN</span>
+                            </li>
+                            <li class="schedule__item" data-tier="3">
+                                <span class="schedule__time">01:30</span>
+                                <span class="schedule__artist">DELTA NOIR</span>
+                                <span class="schedule__stage">VOID</span>
+                            </li>
+                            <li class="schedule__item" data-tier="3">
+                                <span class="schedule__time">02:00</span>
+                                <span class="schedule__artist">PHASMA</span>
+                                <span class="schedule__stage">SHED</span>
+                            </li>
+                            <li class="schedule__item" data-tier="2">
+                                <span class="schedule__time">03:00</span>
+                                <span class="schedule__artist tier-2">HEKTOR VOSS</span>
+                                <span class="schedule__stage">MAIN</span>
+                            </li>
+                            <li class="schedule__item" data-tier="3">
+                                <span class="schedule__time">04:30</span>
+                                <span class="schedule__artist">NULL DRIVE</span>
+                                <span class="schedule__stage">VOID</span>
+                            </li>
+                            <li class="schedule__item" data-tier="3">
+                                <span class="schedule__time">05:30</span>
+                                <span class="schedule__artist">SILEX</span>
+                                <span class="schedule__stage">SHED</span>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <!-- SAT 25 JULY -->
+                    <div class="schedule__day">
+                        <header class="schedule__day-head">
+                            <span class="schedule__day-abbr">SAT</span>
+                            <div class="schedule__day-info">
+                                <span class="schedule__day-date">25 JULY</span>
+                                <span class="schedule__day-span">14:00 → 06:00</span>
+                            </div>
+                        </header>
+                        <ol class="schedule__list" role="list">
+                            <li class="schedule__item" data-tier="3">
+                                <span class="schedule__time">14:00</span>
+                                <span class="schedule__artist">LOOP DECAY</span>
+                                <span class="schedule__stage">VOID</span>
+                            </li>
+                            <li class="schedule__item" data-tier="3">
+                                <span class="schedule__time">15:30</span>
+                                <span class="schedule__artist">VANTABLACK</span>
+                                <span class="schedule__stage">SHED</span>
+                            </li>
+                            <li class="schedule__item" data-tier="3">
+                                <span class="schedule__time">16:30</span>
+                                <span class="schedule__artist">RESIDUE</span>
+                                <span class="schedule__stage">MAIN</span>
+                            </li>
+                            <li class="schedule__item" data-tier="1">
+                                <span class="schedule__time">17:30</span>
+                                <span class="schedule__artist tier-1">STARKSTROM</span>
+                                <span class="schedule__stage">MAIN</span>
+                            </li>
+                            <li class="schedule__item" data-tier="3">
+                                <span class="schedule__time">19:00</span>
+                                <span class="schedule__artist">SIGNAL LOSS</span>
+                                <span class="schedule__stage">VOID</span>
+                            </li>
+                            <li class="schedule__item" data-tier="2">
+                                <span class="schedule__time">20:00</span>
+                                <span class="schedule__artist tier-2">OBLIQUE</span>
+                                <span class="schedule__stage">SHED</span>
+                            </li>
+                            <li class="schedule__item" data-tier="2">
+                                <span class="schedule__time">21:30</span>
+                                <span class="schedule__artist tier-2">TRAUMA LOOP</span>
+                                <span class="schedule__stage">MAIN</span>
+                            </li>
+                            <li class="schedule__item" data-tier="3">
+                                <span class="schedule__time">23:00</span>
+                                <span class="schedule__artist">DREAD MATRIX</span>
+                                <span class="schedule__stage">VOID</span>
+                            </li>
+                            <li class="schedule__item" data-tier="3">
+                                <span class="schedule__time">00:30</span>
+                                <span class="schedule__artist">IRON GHOST</span>
+                                <span class="schedule__stage">SHED</span>
+                            </li>
+                            <li class="schedule__item" data-tier="2">
+                                <span class="schedule__time">02:00</span>
+                                <span class="schedule__artist tier-2">POLARITY</span>
+                                <span class="schedule__stage">MAIN</span>
+                            </li>
+                            <li class="schedule__item" data-tier="3">
+                                <span class="schedule__time">04:00</span>
+                                <span class="schedule__artist">HEX PROTOCOL</span>
+                                <span class="schedule__stage">VOID</span>
+                            </li>
+                            <li class="schedule__item" data-tier="3">
+                                <span class="schedule__time">05:00</span>
+                                <span class="schedule__artist">DARK MATTER</span>
+                                <span class="schedule__stage">SHED</span>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <!-- SUN 26 JULY -->
+                    <div class="schedule__day">
+                        <header class="schedule__day-head">
+                            <span class="schedule__day-abbr">SUN</span>
+                            <div class="schedule__day-info">
+                                <span class="schedule__day-date">26 JULY</span>
+                                <span class="schedule__day-span">12:00 → 22:00</span>
+                            </div>
+                        </header>
+                        <ol class="schedule__list" role="list">
+                            <li class="schedule__item" data-tier="3">
+                                <span class="schedule__time">12:00</span>
+                                <span class="schedule__artist">SPECTRAL K</span>
+                                <span class="schedule__stage">VOID</span>
+                            </li>
+                            <li class="schedule__item" data-tier="3">
+                                <span class="schedule__time">13:00</span>
+                                <span class="schedule__artist">PLEX</span>
+                                <span class="schedule__stage">SHED</span>
+                            </li>
+                            <li class="schedule__item" data-tier="3">
+                                <span class="schedule__time">14:30</span>
+                                <span class="schedule__artist">DETERRENT</span>
+                                <span class="schedule__stage">MAIN</span>
+                            </li>
+                            <li class="schedule__item" data-tier="2">
+                                <span class="schedule__time">15:30</span>
+                                <span class="schedule__artist tier-2">VOID CARRIER</span>
+                                <span class="schedule__stage">VOID</span>
+                            </li>
+                            <li class="schedule__item" data-tier="2">
+                                <span class="schedule__time">17:00</span>
+                                <span class="schedule__artist tier-2">NULLSET B2B HEKTOR</span>
+                                <span class="schedule__stage">SHED</span>
+                            </li>
+                            <li class="schedule__item" data-tier="3">
+                                <span class="schedule__time">18:30</span>
+                                <span class="schedule__artist">IRON AXIOM</span>
+                                <span class="schedule__stage">MAIN</span>
+                            </li>
+                            <li class="schedule__item" data-tier="1">
+                                <span class="schedule__time">20:00</span>
+                                <span class="schedule__artist tier-1">PHASE PHANTOM</span>
+                                <span class="schedule__stage">MAIN</span>
+                            </li>
+                        </ol>
+                    </div>
+
+                </div><!-- /.schedule__grid -->
+            </div>
+        </div><!-- /.schedule -->
+
+    </section>
+
+    <!-- ── Atmospheric visual break ── -->
+    <div class="atm-break" aria-hidden="true">
+        <img src="assets/images/model 4.png" alt="" draggable="false" class="atm-break__img">
+        <img src="assets/images/moon.png" alt="" draggable="false" class="atm-break__moon">
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════════
+         SECTION 05 — MERCHANDISE
+    ══════════════════════════════════════════════════════════════════ -->
+    <section id="merch" class="merch section">
+        <div class="container">
+
+            <div class="section-head reveal">
+                <span class="section-label">MERCHANDISE</span>
+                <span class="section-sub">VOID303 OBJECTS / LIMITED EDITION</span>
+            </div>
+
+            <div class="merch__grid">
+
+                <div class="merch-card reveal" data-hover>
+                    <div class="merch-card__inner">
+                        <div class="merch-card__img-wrap">
+                            <img src="assets/merch/tshirt mockup.png" alt="VOID303 Tee" draggable="false">
+                        </div>
+                        <div class="merch-card__info">
+                            <span class="merch-card__name">VOID303 TEE</span>
+                            <span class="merch-card__price">€ 65</span>
+                        </div>
+                        <button class="merch-card__btn" data-hover>PURCHASE →</button>
+                    </div>
+                </div>
+
+                <div class="merch-card reveal" data-hover>
+                    <div class="merch-card__inner">
+                        <div class="merch-card__img-wrap">
+                            <img src="assets/merch/beanie.png" alt="VOID303 Beanie" draggable="false">
+                        </div>
+                        <div class="merch-card__info">
+                            <span class="merch-card__name">VOID303 BEANIE</span>
+                            <span class="merch-card__price">€ 35</span>
+                        </div>
+                        <button class="merch-card__btn" data-hover>PURCHASE →</button>
+                    </div>
+                </div>
+
+                <div class="merch-card reveal" data-hover>
+                    <div class="merch-card__inner">
+                        <div class="merch-card__img-wrap">
+                            <img src="assets/merch/sunglasses.png" alt="VOID303 Sunglasses" draggable="false">
+                        </div>
+                        <div class="merch-card__info">
+                            <span class="merch-card__name">VOID303 SHADES</span>
+                            <span class="merch-card__price">€ 120</span>
+                        </div>
+                        <button class="merch-card__btn" data-hover>PURCHASE →</button>
+                    </div>
+                </div>
+
+                <div class="merch-card reveal" data-hover>
+                    <div class="merch-card__inner">
+                        <div class="merch-card__img-wrap">
+                            <img src="assets/merch/necklece.png" alt="VOID303 Necklace" draggable="false">
+                        </div>
+                        <div class="merch-card__info">
+                            <span class="merch-card__name">VOID CHAIN</span>
+                            <span class="merch-card__price">€ 85</span>
+                        </div>
+                        <button class="merch-card__btn" data-hover>PURCHASE →</button>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <div class="poster-gallery" aria-hidden="true">
+        <img src="assets/images/poster1.png" alt="" draggable="false" class="poster-gallery__item">
+        <img src="assets/images/poster 2.png" alt="" draggable="false" class="poster-gallery__item">
+        <img src="assets/images/poster 3.png" alt="" draggable="false" class="poster-gallery__item">
+        <img src="assets/images/poster 4.png" alt="" draggable="false" class="poster-gallery__item">
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════════
+         SECTION 06 — TICKETS
+    ══════════════════════════════════════════════════════════════════ -->
+    <section id="tickets" class="tickets section">
+        <div class="container">
+
+            <div class="section-head reveal">
+                <span class="section-label">TICKETS</span>
+                <span class="section-sub">ON SALE NOW / VOID303.COM</span>
+            </div>
+
+            <div class="tickets__grid">
+
+                <div class="ticket-card reveal" data-tier="general">
+                    <div class="ticket-card__header">
+                        <span class="ticket-card__type">VOID PASS</span>
+                        <span class="ticket-card__status">AVAILABLE <span class="dot-green">●</span></span>
+                    </div>
+                    <div class="ticket-card__divider"></div>
+                    <dl class="ticket-card__fields">
+                        <dt>ACCESS LEVEL</dt><dd>GENERAL ACCESS</dd>
+                        <dt>EVENT FORMAT</dt><dd>48 ACID TECHNO MARATHON</dd>
+                        <dt>DATE</dt><dd>24–26 JULY 2026</dd>
+                        <dt>LOCATION</dt><dd>FUNKHAUS BERLIN (SHEDHALLE)</dd>
+                    </dl>
+                    <div class="ticket-card__divider"></div>
+                    <div class="ticket-card__footer">
+                        <span class="ticket-card__price">€ 80</span>
+                        <a href="#" class="ticket-card__btn" data-hover>GET PASS →</a>
+                    </div>
+                </div>
+
+                <div class="ticket-card ticket-card--featured reveal" data-tier="plus">
+                    <div class="ticket-card__header">
+                        <span class="ticket-card__type">VOID+ PASS</span>
+                        <span class="ticket-card__status">AVAILABLE <span class="dot-green">●</span></span>
+                    </div>
+                    <div class="ticket-card__divider"></div>
+                    <dl class="ticket-card__fields">
+                        <dt>ACCESS LEVEL</dt><dd>EARLY ENTRY + BACKSTAGE</dd>
+                        <dt>EVENT FORMAT</dt><dd>48 ACID TECHNO MARATHON</dd>
+                        <dt>DATE</dt><dd>24–26 JULY 2026</dd>
+                        <dt>LOCATION</dt><dd>FUNKHAUS BERLIN (SHEDHALLE)</dd>
+                    </dl>
+                    <div class="ticket-card__divider"></div>
+                    <div class="ticket-card__footer">
+                        <span class="ticket-card__price">€ 140</span>
+                        <a href="#" class="ticket-card__btn" data-hover>GET PASS →</a>
+                    </div>
+                </div>
+
+                <div class="ticket-card reveal" data-tier="infinity">
+                    <div class="ticket-card__header">
+                        <span class="ticket-card__type">VOID∞ PASS</span>
+                        <span class="ticket-card__status">LIMITED <span class="dot-green">●</span></span>
+                    </div>
+                    <div class="ticket-card__divider"></div>
+                    <dl class="ticket-card__fields">
+                        <dt>ACCESS LEVEL</dt><dd>ALL ACCESS + ARTIST MEET</dd>
+                        <dt>EVENT FORMAT</dt><dd>48 ACID TECHNO MARATHON</dd>
+                        <dt>DATE</dt><dd>24–26 JULY 2026</dd>
+                        <dt>LOCATION</dt><dd>FUNKHAUS BERLIN (SHEDHALLE)</dd>
+                    </dl>
+                    <div class="ticket-card__divider"></div>
+                    <div class="ticket-card__footer">
+                        <span class="ticket-card__price">€ 220</span>
+                        <a href="#" class="ticket-card__btn" data-hover>GET PASS →</a>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════════
+         SECTION 07 — FAQ
+    ══════════════════════════════════════════════════════════════════ -->
+    <section id="faq" class="faq section">
+        <div class="container">
+
+            <div class="section-head reveal">
+                <span class="section-label">FAQ</span>
+            </div>
+
+            <ul class="faq__list reveal" role="list">
+
+                <li class="faq-item">
+                    <button class="faq-item__q" aria-expanded="false">
+                        <span>When is VOID303?</span>
+                        <span class="faq-item__icon" aria-hidden="true">+</span>
+                    </button>
+                    <div class="faq-item__a" role="region">
+                        <p>VOID303 runs from Friday 24 July at 22:00 to Sunday 26 July at 22:00 — a continuous 48-hour techno marathon inside Funkhaus Berlin (Shedhalle).</p>
+                    </div>
+                </li>
+
+                <li class="faq-item">
+                    <button class="faq-item__q" aria-expanded="false">
+                        <span>Where exactly is the venue?</span>
+                        <span class="faq-item__icon" aria-hidden="true">+</span>
+                    </button>
+                    <div class="faq-item__a" role="region">
+                        <p>Shedhalle at Funkhaus Berlin — Nalepastraße 18, 12459 Berlin, Germany. S-Bahn: Rummelsburg (S3). Night buses available.</p>
+                    </div>
+                </li>
+
+                <li class="faq-item">
+                    <button class="faq-item__q" aria-expanded="false">
+                        <span>What does the VOID PASS include?</span>
+                        <span class="faq-item__icon" aria-hidden="true">+</span>
+                    </button>
+                    <div class="faq-item__a" role="region">
+                        <p>Full 48-hour access to all 3 stages. Entry from Friday 22:00. Cloakroom access included.</p>
+                    </div>
+                </li>
+
+                <li class="faq-item">
+                    <button class="faq-item__q" aria-expanded="false">
+                        <span>Is there an age restriction?</span>
+                        <span class="faq-item__icon" aria-hidden="true">+</span>
+                    </button>
+                    <div class="faq-item__a" role="region">
+                        <p>Minimum age 18. Valid photo ID required at entry. No exceptions.</p>
+                    </div>
+                </li>
+
+                <li class="faq-item">
+                    <button class="faq-item__q" aria-expanded="false">
+                        <span>Are phones and cameras allowed?</span>
+                        <span class="faq-item__icon" aria-hidden="true">+</span>
+                    </button>
+                    <div class="faq-item__a" role="region">
+                        <p>Phones are permitted in common areas. No photography or filming inside the stages. Void Policy: respect the atmosphere and those around you.</p>
+                    </div>
+                </li>
+
+                <li class="faq-item">
+                    <button class="faq-item__q" aria-expanded="false">
+                        <span>What should I wear?</span>
+                        <span class="faq-item__icon" aria-hidden="true">+</span>
+                    </button>
+                    <div class="faq-item__a" role="region">
+                        <p>Enter the Void. Dress accordingly. Black, industrial, acid, leather, chrome. The Void rewards those who commit.</p>
+                    </div>
+                </li>
+
+                <li class="faq-item">
+                    <button class="faq-item__q" aria-expanded="false">
+                        <span>Can I re-enter during the 48 hours?</span>
+                        <span class="faq-item__icon" aria-hidden="true">+</span>
+                    </button>
+                    <div class="faq-item__a" role="region">
+                        <p>Yes. VOID PASS holders can exit and re-enter freely during the full 48-hour window. Keep your wristband intact.</p>
+                    </div>
+                </li>
+
+                <li class="faq-item">
+                    <button class="faq-item__q" aria-expanded="false">
+                        <span>Tickets resale policy?</span>
+                        <span class="faq-item__icon" aria-hidden="true">+</span>
+                    </button>
+                    <div class="faq-item__a" role="region">
+                        <p>All tickets are non-transferable. Photo ID must match the name on the ticket. We do not accept resold tickets.</p>
+                    </div>
+                </li>
+
+            </ul>
+
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════════
+         FOOTER
+    ══════════════════════════════════════════════════════════════════ -->
+    <footer id="footer" class="footer">
+        <div class="container footer__inner">
+
+            <div class="footer__left">
+                <img src="assets/LOGO_cropped.png" class="footer__logo" alt="VOID303" draggable="false">
+                <p class="footer__copy">© 2026 VOID303. ALL RIGHTS RESERVED.</p>
+            </div>
+
+            <nav class="footer__nav" aria-label="Footer navigation">
+                <ul role="list">
+                    <li><a href="#about">ABOUT</a></li>
+                    <li><a href="#artists">ARTISTS</a></li>
+                    <li><a href="#merch">MERCH</a></li>
+                    <li><a href="#tickets">TICKETS</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ul>
+            </nav>
+
+            <div class="footer__right">
+                <p class="footer__tagline">ACID INJECTED SYSTEM</p>
+                <a href="#" class="footer__domain" data-hover>VOID303.COM</a>
+            </div>
+
+        </div>
+
+        <p class="footer__vertical" aria-hidden="true">THE SOUND OF 303 REVEALS WHAT THE VOID HIDES.</p>
+    </footer>
+
+</div><!-- /site -->
+
+<script src="script.js"></script>
+</body>
+</html>
